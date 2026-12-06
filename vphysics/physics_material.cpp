@@ -133,6 +133,9 @@ public:
 	{
 		return m_ivpManager.RemapIVPMaterialIndex( ivpMaterialIndex );
 	}
+	// Portal 2's IPhysicsSurfaceProps declares this pure virtual; the
+	// Linux-Strike source dropped the implementation. Provide no-op ops.
+	virtual ISaveRestoreOps *GetMaterialIndexDataOps() const;
 	bool IsReservedMaterialIndex( int materialIndex ) const;
 	virtual const char *GetReservedMaterialName( int materialIndex ) const;
 	int	GetReservedFallBack( int materialIndex ) const;
@@ -169,6 +172,12 @@ private:
 
 // Singleton database object
 CPhysicsSurfaceProps g_SurfaceDatabase;
+
+ISaveRestoreOps *CPhysicsSurfaceProps::GetMaterialIndexDataOps() const
+{
+	static CDefSaveRestoreOps s_MaterialIndexOps;
+	return &s_MaterialIndexOps;
+}
 EXPOSE_SINGLE_INTERFACE_GLOBALVAR(CPhysicsSurfaceProps, IPhysicsSurfaceProps, VPHYSICS_SURFACEPROPS_INTERFACE_VERSION, g_SurfaceDatabase);
 
 
@@ -530,15 +539,6 @@ int CPhysicsSurfaceProps::ParseSurfaceData( const char *pFileName, const char *p
                 {
                     prop.data.sounds.runStepRight = m_strings.AddString( value );
                 }
-				else if ( !strcmpi( key, "penetrationmodifier" ) )
-                {
-				    prop.data.game.penetrationModifier = m_strings.AddString( value );
-                }
-				else if ( !strcmpi( key, "damagemodifier" ) )
-                {
-				    prop.data.game.damageModifier = m_strings.AddString( value );
-                }
-				// lwss end
 				else if ( !strcmpi( key, "impactsoft" ) )
 				{
 					prop.data.sounds.impactSoft = m_strings.AddString( value );

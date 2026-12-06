@@ -1915,7 +1915,7 @@ uint32 CPhysicsObject::GetCollisionHints() const
 IPredictedPhysicsObject* CPhysicsObject::GetPredictedInterface() const
 {
     // only relevant for PredictedPhysicsObjects
-    return nullptr;
+    return 0;
 }
 
 void CPhysicsObject::SyncWith(IPhysicsObject *pOther)

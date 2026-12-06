@@ -1730,12 +1730,12 @@ float CPhysicsCollision::CollideGetRadius(const CPhysCollide *pCollide)
 }
 void* CPhysicsCollision::VCollideAllocUserData(vcollide_t *pVCollide, size_t userDataSize)
 {
-    void *ret = nullptr;
+    void *ret = 0;
 
     if( pVCollide->pUserData )
     {
         g_pMemAlloc->Free( pVCollide->pUserData );
-        pVCollide->pUserData = nullptr;
+        pVCollide->pUserData = 0;
     }
 
     if( userDataSize )
@@ -1751,7 +1751,7 @@ void CPhysicsCollision::VCollideFreeUserData(vcollide_t *pVCollide)
     if( pVCollide->pUserData )
     {
         g_pMemAlloc->Free( pVCollide->pUserData );
-        pVCollide->pUserData = nullptr;
+        pVCollide->pUserData = 0;
     }
 }
 void CPhysicsCollision::VCollideCheck( vcollide_t *pVCollide, const char *pName )
@@ -1760,8 +1760,16 @@ void CPhysicsCollision::VCollideCheck( vcollide_t *pVCollide, const char *pName 
 }
 bool CPhysicsCollision::TraceBoxAA( const Ray_t &ray, const CPhysCollide *pCollide, trace_t *ptr )
 {
-    Warning( "LWSS did not implement CPhysicsCollision::TraceBoxAA - it's only used in Portal!\n" );
-    return false;
+    if ( !pCollide )
+    {
+        ptr->fraction = 1.0f;
+        ptr->startsolid = false;
+        ptr->allsolid = false;
+        return false;
+    }
+
+    TraceBox( ray, MASK_ALL, NULL, pCollide, vec3_origin, vec3_angle, ptr );
+    return ptr->DidHit();
 }
 
 // lwss end

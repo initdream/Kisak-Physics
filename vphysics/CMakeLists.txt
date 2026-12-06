@@ -4,14 +4,18 @@
 #//	Project Script
 #//-----------------------------------------------------------------------------
 cmake_minimum_required(VERSION 3.16)
-project(vphysics_client)
+project(vphysics)
 set(SRCDIR "${CMAKE_SOURCE_DIR}")
 set(CMAKE_MODULE_PATH ${SRCDIR}/cmake)
-set(OUTBINNAME "iphys_client")
-set(OUTBINDIR ${SRCDIR}/../game/bin)
+set(OUTBINNAME "vphysics")
+set(OUTBINDIR "${P2_ENGINEBIN}")
 
 include(${CMAKE_MODULE_PATH}/detect_platform.cmake)
 include(${CMAKE_MODULE_PATH}/source_dll_base.cmake)
+
+add_definitions(-DVPHYSICS_EXPORTS -DHAVANA_CONSTRAINTS -DHAVOK_MOPP)
+add_definitions(-DOUT_Z_ARRAY=)
+target_compile_options(${OUTBINNAME} PRIVATE -include vphysics_compat.h)
 
 #ivp = Ipion Virtual Physics. A physics company from Germany that went defunct, somehow valve is using this
 include_directories(${SRCDIR}/ivp/ivp_intern)
@@ -60,4 +64,4 @@ target_sources(${OUTBINNAME} PRIVATE "vphysics_saverestore.cpp")
 #		$Lib "$LIBCOMMON/ivp_compactbuilder"
 #		$Lib "$LIBCOMMON/ivp_physics"
 target_link_libraries(${OUTBINNAME} havana_constraints hk_math hk_base ivp_compactbuilder ivp_physics)
-target_link_libraries(${OUTBINNAME} mathlib_client tier2_client vstdlib_client)
+target_link_libraries(${OUTBINNAME} mathlib tier2 libvstdlib)

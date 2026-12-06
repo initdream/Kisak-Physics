@@ -12,7 +12,7 @@
 #include "tier1/tier1.h"
 #include "ivu_vhash.hxx"
 
-#include <cstdint> //lwss - x64 fixes
+#include <stdint.h> //lwss - x64 fixes
 
 
 #if defined(_WIN32) && !defined(_X360)

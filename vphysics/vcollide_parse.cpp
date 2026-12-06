@@ -132,13 +132,10 @@ void CVPhysicsParse::ParseSolid( solid_t *pSolid, IVPhysicsKeyHandler *unknownKe
 	char key[MAX_KEYVALUE], value[MAX_KEYVALUE];
 	key[0] = 0;
 
+	memset( pSolid, 0, sizeof(*pSolid) );
 	if ( unknownKeyHandler )
 	{
 		unknownKeyHandler->SetDefaults( pSolid );
-	}
-	else
-	{
-		memset( pSolid, 0, sizeof(*pSolid) );
 	}
 	
 	// disable these until the ragdoll is created
@@ -193,6 +190,10 @@ void CVPhysicsParse::ParseSolid( solid_t *pSolid, IVPhysicsKeyHandler *unknownKe
 		else if ( !Q_stricmp( key, "volume" ) )
 		{
 			pSolid->params.volume = atof(value);
+		}
+		else if ( !Q_stricmp( key, "contents" ) )
+		{
+			pSolid->contents = atoi(value);
 		}
 		else if ( !Q_stricmp( key, "drag" ) )
 		{
